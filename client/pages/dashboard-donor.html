@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donor Dashboard - Zero Waste Connect</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="antialiased min-h-screen bg-gray-50 pb-16">
+
+    <!-- Navbar -->
+    <nav class="bg-white shadow-sm border-b border-gray-200 sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-leaf text-green-500 text-2xl"></i>
+                    <span class="font-bold text-xl text-gray-800 hidden sm:block">Zero Waste</span>
+                </div>
+
+                <div class="flex items-center gap-4">
+                    <button class="relative p-2 text-gray-400 hover:text-green-500 transition-colors">
+                        <i class="fa-regular fa-bell text-xl"></i>
+                        <span
+                            class="absolute top-1 right-1 h-2.5 w-2.5 bg-red-500 rounded-full border-2 border-white"></span>
+                    </button>
+                    <div class="flex items-center gap-3 border-l pl-4 border-gray-200">
+                        <div class="w-8 h-8 rounded-full bg-green-100 flex items-center justify-center text-green-700 font-bold"
+                            id="user-initial">D</div>
+                        <span class="text-sm font-medium text-gray-700 hidden sm:block" id="user-name">Donor Name</span>
+                        <button id="logout-btn" class="ml-2 text-gray-500 hover:text-red-500"><i
+                                class="fa-solid fa-arrow-right-from-bracket"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
+
+        <div class="flex flex-col md:flex-row gap-8">
+
+            <!-- Left Column: Post Food Form -->
+            <div class="w-full md:w-1/3">
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 sticky top-24">
+                    <h2 class="text-xl font-bold text-gray-800 mb-6 flex items-center gap-2">
+                        <i class="fa-solid fa-plus-circle text-green-500"></i> Post Surplus Food
+                    </h2>
+
+                    <form id="post-food-form" class="space-y-4 text-sm">
+                        <div>
+                            <label class="block font-medium text-gray-700 mb-1">Food Title / Description <span
+                                    class="text-red-500">*</span></label>
+                            <input type="text" id="food-title" required
+                                class="w-full rounded-lg border-gray-300 border py-2 px-3 focus:ring-green-500 focus:border-green-500"
+                                placeholder="e.g. 10 Loaves of Bread, Veg Curry">
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block font-medium text-gray-700 mb-1">Quantity <span
+                                        class="text-red-500">*</span></label>
+                                <input type="text" id="food-qty" required
+                                    class="w-full rounded-lg border-gray-300 border py-2 px-3 focus:ring-green-500 focus:border-green-500"
+                                    placeholder="e.g. 5 kg, 10 meals">
+                            </div>
+                            <div>
+                                <label class="block font-medium text-gray-700 mb-1">Food Type <span
+                                        class="text-red-500">*</span></label>
+                                <select id="food-type" required
+                                    class="w-full rounded-lg border-gray-300 border py-2 px-3 focus:ring-green-500 focus:border-green-500 bg-white">
+                                    <option value="veg">Vegetarian</option>
+                                    <option value="non-veg">Non-Vegetarian</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block font-medium text-gray-700 mb-1">Pickup Address <span
+                                    class="text-red-500">*</span></label>
+                            <input type="text" id="food-address" required
+                                class="w-full rounded-lg border-gray-300 border py-2 px-3 focus:ring-green-500 focus:border-green-500"
+                                placeholder="e.g. 123 Green St, Apartment 4B">
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block font-medium text-gray-700 mb-1">Cooked Time <span
+                                        class="text-red-500">*</span></label>
+                                <input type="datetime-local" id="cooked-time" required
+                                    class="w-full rounded-lg border-gray-300 border py-2 px-3 focus:ring-green-500 focus:border-green-500">
+                            </div>
+                            <div>
+                                <label class="block font-medium text-gray-700 mb-1">Expiry Time <span
+                                        class="text-red-500">*</span></label>
+                                <input type="datetime-local" id="expiry-time" required
+                                    class="w-full rounded-lg border-gray-300 border py-2 px-3 focus:ring-green-500 focus:border-green-500">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block font-medium text-gray-700 mb-1">Special Notes / Dietary info</label>
+                            <textarea id="food-notes" rows="2"
+                                class="w-full rounded-lg border-gray-300 border py-2 px-3 focus:ring-green-500 focus:border-green-500"
+                                placeholder="Contains nuts, gluten-free, etc."></textarea>
+                        </div>
+
+                        <!-- Checkbox for guidelines -->
+                        <div class="flex items-start mt-4">
+                            <div class="flex h-5 items-center">
+                                <input id="safety-checked" type="checkbox" required
+                                    class="h-4 w-4 rounded border-gray-300 text-green-600 focus:ring-green-500">
+                            </div>
+                            <div class="ml-2 text-xs">
+                                <label for="safety-checked" class="font-medium text-gray-700">I confirm this food meets
+                                    safety guidelines and is safe for consumption.</label>
+                            </div>
+                        </div>
+
+                        <button type="submit" id="post-btn"
+                            class="w-full mt-6 bg-green-500 hover:bg-green-600 text-white font-medium py-3 px-4 rounded-lg shadow transition hover-scale">
+                            Post Food Donation
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Right Column: My Listings & Requests -->
+            <div class="w-full md:w-2/3 space-y-8">
+
+                <!-- Stats Row -->
+                <div class="grid grid-cols-3 gap-4">
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-4">
+                        <div class="text-gray-500 text-sm font-medium mb-1">Total Donated</div>
+                        <div class="text-2xl font-bold flex items-center gap-2">
+                            <span id="total-donated-count">0</span>
+                            <i class="fa-solid fa-arrow-trend-up text-green-500 text-sm"></i>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-4">
+                        <div class="text-gray-500 text-sm font-medium mb-1">Active Posts</div>
+                        <div class="text-2xl font-bold text-orange-500" id="active-posts-count">0</div>
+                    </div>
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-4">
+                        <div class="text-gray-500 text-sm font-medium mb-1">Impact Score</div>
+                        <div class="text-2xl font-bold text-blue-500">4.8 <i
+                                class="fa-solid fa-star text-sm text-yellow-400"></i></div>
+                    </div>
+                </div>
+
+                <!-- Requests Needing Approval -->
+                <div class="bg-white rounded-2xl shadow-sm border border-orange-200 overflow-hidden">
+                    <div class="bg-orange-50 px-6 py-4 border-b border-orange-100 flex justify-between items-center">
+                        <h3 class="font-bold text-gray-800 text-lg flex items-center gap-2">
+                            <i class="fa-solid fa-users text-orange-500"></i> Pending Requests
+                        </h3>
+                        <span class="bg-orange-200 text-orange-800 text-xs font-bold px-2.5 py-1 rounded-full"
+                            id="pending-count">0</span>
+                    </div>
+                    <div class="p-0">
+                        <ul id="requests-list" class="divide-y divide-gray-100">
+                            <!-- Requests will be injected here via JS -->
+                            <li class="p-6 text-center text-gray-500 text-sm italic" id="no-requests-msg">
+                                No pending requests at the moment.
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- My Recent Postings -->
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+                    <div class="px-6 py-4 border-b border-gray-100 flex justify-between items-center">
+                        <h3 class="font-bold text-gray-800 text-lg flex items-center gap-2">
+                            <i class="fa-solid fa-list-ul text-gray-500"></i> My Postings
+                        </h3>
+                    </div>
+                    <div class="p-6">
+                        <ul id="postings-list" class="space-y-4">
+                            <!-- Posts will be injected here via JS -->
+                            <div class="flex justify-center py-6">
+                                <div class="loader"></div>
+                            </div>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </main>
+
+    <div id="toast-container"></div>
+
+    <script type="module">
+        import { checkAuth, logout, showToast } from '../js/ui.js';
+        import { createFoodPost, getMyRequests, updateRequestStatus, getMyFoodPosts } from '../js/api.js';
+
+        // Check auth wrapper
+        const user = checkAuth();
+        if (user && user.role !== 'donor') {
+            window.location.href = `dashboard-${user.role}.html`;
+        }
+
+        if (user) {
+            document.getElementById('user-name').textContent = user.name;
+            document.getElementById('user-initial').textContent = user.name.charAt(0).toUpperCase();
+        }
+
+        document.getElementById('logout-btn').addEventListener('click', logout);
+
+        // -- Load Data --
+        const loadDashboardData = async () => {
+            try {
+                // Fetch both requests and the donor's actual food posts
+                const [requests, foodPosts] = await Promise.all([
+                    getMyRequests(),
+                    getMyFoodPosts()
+                ]);
+                renderRequestsAndPosts(requests, foodPosts);
+            } catch (err) {
+                showToast(err.message, 'error');
+            }
+        };
+
+        const renderRequestsAndPosts = (requests, foodPosts = []) => {
+            const reqList = document.getElementById('requests-list');
+            const postList = document.getElementById('postings-list');
+            const pendingCountBadge = document.getElementById('pending-count');
+
+            reqList.innerHTML = '';
+            postList.innerHTML = '';
+
+            let pendingCount = 0;
+
+            // Render Requests
+            requests.forEach(req => {
+                if (req.status === 'pending') {
+                    pendingCount++;
+                    const li = document.createElement('li');
+                    li.className = 'p-6 flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between hover:bg-gray-50';
+                    const post = req.foodPostId || { title: 'Unknown Food' };
+                    li.innerHTML = `
+                        <div>
+                            <div class="flex items-center gap-2 mb-1">
+                                <span class="bg-gray-100 text-gray-600 text-xs px-2 py-0.5 rounded font-medium">Request</span>
+                                <span class="font-bold text-gray-800">${post.title}</span>
+                            </div>
+                            <div class="text-sm text-gray-600">
+                                <i class="fa-solid fa-user-circle text-gray-400 mr-1"></i> Requested by: <span class="font-medium">${req.receiverId?.name || 'Unknown Receiver'}</span>
+                            </div>
+                            <div class="text-xs text-gray-500 mt-1">Requested at: ${new Date(req.createdAt).toLocaleString()}</div>
+                        </div>
+                        <div class="flex gap-2 w-full sm:w-auto">
+                            <button onclick="approveRequest('${req._id}')" class="flex-1 sm:flex-none bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg text-sm font-medium transition">Approve</button>
+                            <button onclick="rejectRequest('${req._id}')" class="flex-1 sm:flex-none bg-red-50 text-red-600 hover:bg-red-100 px-4 py-2 rounded-lg text-sm font-medium transition">Reject</button>
+                        </div>
+                    `;
+                    reqList.appendChild(li);
+                }
+            });
+
+            pendingCountBadge.textContent = pendingCount;
+            if (pendingCount === 0) {
+                reqList.innerHTML = `<li class="p-6 text-center text-gray-500 text-sm italic">No pending requests at the moment.</li>`;
+            }
+
+            // Render all food posts
+            const activePosts = foodPosts.filter(p => ['available', 'matched', 'picked'].includes(p.status));
+            const completedPosts = foodPosts.filter(p => p.status === 'delivered');
+
+            document.getElementById('active-posts-count').textContent = activePosts.length;
+            document.getElementById('total-donated-count').textContent = completedPosts.length;
+
+            if (foodPosts.length === 0) {
+                postList.innerHTML = `<div class="text-center py-6 text-gray-500 italic text-sm border-2 border-dashed border-gray-200 rounded-xl">You haven't posted any food yet. Use the form to start donating!</div>`;
+            }
+
+            foodPosts.forEach(post => {
+                const statusColors = {
+                    'available': 'bg-green-100 text-green-800',
+                    'matched': 'bg-blue-100 text-blue-800',
+                    'picked': 'bg-orange-100 text-orange-800',
+                    'delivered': 'bg-gray-100 text-gray-800',
+                    'expired': 'bg-red-100 text-red-800'
+                };
+                const colorClass = statusColors[post.status] || 'bg-gray-100 text-gray-800';
+
+                // Find associated request if matched
+                const isMatched = post.status === 'matched' || post.status === 'picked';
+
+                const div = document.createElement('div');
+                div.className = 'border border-gray-100 rounded-xl p-4 hover:shadow-md transition bg-gray-50';
+                div.innerHTML = `
+                    <div class="flex justify-between items-start mb-2">
+                        <h4 class="font-bold text-gray-800 flex items-center gap-2">
+                            ${post.foodType === 'veg' || post.foodType === 'Vegetarian' ? '<span class="w-3 h-3 rounded-full bg-green-500" title="Veg"></span>' : '<span class="w-3 h-3 rounded-full bg-red-500" title="Non-Veg"></span>'}
+                            ${post.title}
+                        </h4>
+                        <span class="text-xs font-bold px-2 py-1 rounded-full uppercase tracking-wider ${colorClass}">${post.status}</span>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2 text-sm text-gray-600 mb-1">
+                        <div><i class="fa-solid fa-scale-balanced mr-1 text-gray-400"></i> ${post.quantity}</div>
+                        <div><i class="fa-regular fa-clock mr-1 text-gray-400"></i> Expires: ${new Date(post.expiryTime).toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })}</div>
+                    </div>
+                    <div class="text-xs text-gray-500 flex items-start gap-1 mb-3">
+                        <i class="fa-solid fa-location-dot mt-0.5 text-gray-400"></i>
+                        <span>${post.address || 'No address provided'}</span>
+                    </div>
+                    ${isMatched ? `
+                        <div class="mt-4 pt-3 border-t border-gray-200 flex justify-end">
+                            <button onclick="markAsDelivered('${post._id}')" class="text-xs bg-green-50 text-green-600 hover:bg-green-100 px-3 py-1.5 rounded-lg font-bold transition flex items-center gap-1">
+                                <i class="fa-solid fa-check-double"></i> Mark Handed Over
+                            </button>
+                        </div>
+                    ` : ''}
+                 `;
+                postList.appendChild(div);
+            });
+        };
+
+        // Post Food Handler
+        document.getElementById('post-food-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = document.getElementById('post-btn');
+
+            try {
+                btn.disabled = true;
+                btn.innerHTML = 'Posting...';
+
+                const postData = {
+                    title: document.getElementById('food-title').value,
+                    quantity: document.getElementById('food-qty').value,
+                    address: document.getElementById('food-address').value,
+                    foodType: document.getElementById('food-type').value,
+                    cookedTime: document.getElementById('cooked-time').value,
+                    expiryTime: document.getElementById('expiry-time').value,
+                    notes: document.getElementById('food-notes').value,
+                    location: { lat: 40.7128, lng: -74.0060 } // MVP Mock Coordinate
+                };
+
+                await createFoodPost(postData);
+                showToast('Food posted successfully!');
+                document.getElementById('post-food-form').reset();
+                loadDashboardData(); // Reload stats/list
+            } catch (err) {
+                showToast(err.message, 'error');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = 'Post Food Donation';
+            }
+        });
+
+        // Global functions for inline handlers
+        window.approveRequest = async (id) => {
+            try {
+                await updateRequestStatus(id, { status: 'approved' });
+                showToast('Request approved!');
+                loadDashboardData();
+            } catch (err) {
+                showToast(err.message, 'error');
+            }
+        };
+        window.markAsDelivered = async (foodPostId) => {
+            try {
+                // We need to find the request associated with this food post to update it
+                const requests = await getMyRequests();
+                const req = requests.find(r => r.foodPostId?._id?.toString() === foodPostId?.toString() && (r.status === 'approved' || r.status === 'picked'));
+
+                if (!req) {
+                    showToast('Finding associated request...', 'info');
+                }
+
+                if (req) {
+                    await updateRequestStatus(req._id, { status: 'delivered' });
+                } else {
+                    const matchingReq = requests.find(r => r.foodPostId?._id?.toString() === foodPostId?.toString());
+                    if (matchingReq) {
+                        await updateRequestStatus(matchingReq._id, { status: 'delivered' });
+                    } else {
+                        throw new Error('No active request found for this posting.');
+                    }
+                }
+
+                showToast('Donation marked as delivered!');
+                loadDashboardData();
+            } catch (err) {
+                showToast(err.message, 'error');
+            }
+        };
+
+        window.rejectRequest = async (id) => {
+            // For MVP, maybe we just delete it or mark rejected. Let's just alert for now.
+            alert('Rejection logic requires extended status schema. For MVP, we will only approve.');
+        };
+
+        // Init
+        loadDashboardData();
+    </script>
+</body>
+
+</html>
